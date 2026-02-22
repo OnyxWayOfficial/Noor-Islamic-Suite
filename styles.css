@@ -1,0 +1,48 @@
+:root { --bg: #f0f2f5; --card: #ffffff; --accent: #4f46e5; --text: #1a1a1a; --muted: #6b7280; --shadow: rgba(0,0,0,0.08); }
+:root.dark { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --shadow: rgba(0,0,0,0.3); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Comic Sans MS', cursive !important; }
+body { height: 100vh; width: 100vw; overflow: hidden; background: var(--bg); color: var(--text); }
+
+.app { display: flex; flex-direction: column; height: 100vh; }
+.tabs { height: 65px; display: flex; justify-content: center; align-items: center; gap: 10px; background: var(--card); border-bottom: 2px solid var(--accent); flex-shrink: 0; }
+.tab, .btn, .adkhar-btn { border-radius: 50px; padding: 8px 18px; border: 1px solid var(--accent); background: var(--card); cursor: pointer; font-weight: bold; color: var(--text); }
+.tab.active, .adkhar-btn.active, .accent-btn { background: var(--accent); color: white; }
+
+.panel { height: calc(100vh - 65px); overflow-y: auto; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+.panel.hidden { display: none !important; }
+
+/* QURAN GRID */
+.quran-layout { display: flex; width: 100%; height: 100%; gap: 20px; overflow: hidden; }
+.surah-sidebar { flex: 0 0 280px; height: 100%; display: flex; flex-direction: column; padding: 15px; background: var(--card); border-radius: 20px; }
+.surah-vertical-list { flex: 1; overflow-y: auto; margin-top: 10px; }
+.surah-viewer { flex: 1; height: 100%; overflow-y: auto; padding: 30px; background: var(--card); border-radius: 20px; }
+
+/* DASHBOARD */
+.clock-card { width: 100%; max-width: 700px; padding: 25px; text-align: center; border-radius: 25px; background: var(--card); margin-bottom: 20px; box-shadow: 0 4px 15px var(--shadow); }
+#local-time { font-size: 3.5rem; }
+.countdown { font-size: 2rem; color: var(--accent); font-weight: bold; margin: 10px 0; }
+.prayer-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; width: 100%; max-width: 1000px; margin-bottom: 20px; }
+.prayer-bubble { background: var(--card); padding: 15px 5px; border-radius: 15px; text-align: center; box-shadow: 0 4px 6px var(--shadow); }
+.p-time { font-weight: bold; color: var(--accent); font-size: 1.1rem; }
+
+/* ASTRO */
+.moon-frame { width: 100px; height: 100px; margin: 10px auto; border-radius: 50%; overflow: hidden; background: #000; border: 3px solid var(--accent); }
+.moon-img { width: 100%; height: 100%; object-fit: cover; }
+.sunmoon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 1000px; }
+.card { background: var(--card); border-radius: 20px; padding: 20px; box-shadow: 0 4px 10px var(--shadow); }
+
+/* SETTINGS */
+.settings-box { width: 100%; max-width: 500px; }
+.setting-row { margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+select.btn { width: 100%; text-align: center; }
+
+/* SURAH LIST/TEXT */
+.search-bar { width: 100%; padding: 12px; border-radius: 50px; border: 1px solid var(--accent); outline: none; margin-bottom: 10px; background: var(--bg); color: var(--text); }
+.surah-list-item { background: none; border: none; border-bottom: 1px solid var(--bg); padding: 15px; text-align: left; color: var(--text); cursor: pointer; width: 100%; font-weight: bold; }
+.surah-list-item:hover { background: var(--bg); }
+.ayah { margin-bottom: 40px; border-bottom: 1px solid var(--bg); padding-bottom: 20px; }
+.ar { direction: rtl; font-size: 2.2rem; line-height: 3; text-align: right; }
+.en { font-size: 1.1rem; color: var(--muted); margin-top: 15px; text-align: left; }
+.data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 0.8rem; margin-top: 10px; }
+.live-data { font-size: 0.7rem; color: var(--accent); background: rgba(79, 70, 229, 0.1); padding: 5px 12px; border-radius: 50px; }

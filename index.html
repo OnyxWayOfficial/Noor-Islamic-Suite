@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://api.aladhan.com https://api.alquran.cloud https://svs.gsfc.nasa.gov https://cdnjs.cloudflare.com data: 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://www.islamcan.com;">
+  <title>Noor Islamic Suite</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="tabs">
+      <button class="tab active" data-tab="dashboard">🏠 Dashboard</button>
+      <button class="tab" data-tab="quran">📖 Quran</button>
+      <button class="tab" data-tab="adkhar">🙏 Adkhar</button>
+      <button class="tab" data-tab="settings">⚙️ Settings</button>
+    </nav>
+
+    <main class="panel" id="dashboard">
+      <section class="clock-card">
+        <h1 id="local-time">00:00:00</h1>
+        <div id="next-prayer-countdown" class="countdown">--:--:--</div>
+        <div id="next-prayer-info">Next: <span id="next-prayer-name">...</span></div>
+      </section>
+
+      <section class="prayer-grid" id="prayer-grid-container"></section>
+
+      <section class="sunmoon-grid">
+        <div class="card astro-card">
+          <h3>☀️ Sun</h3>
+          <div class="data-grid">
+            <span>Rise: <b id="sunrise">--:--</b></span>
+            <span>Set: <b id="sunset">--:--</b></span>
+            <span>Noon: <b id="sunbest">--:--</b></span>
+          </div>
+          <div id="sun-live" class="live-data">Alt: 0° | Dir: 0°</div>
+        </div>
+
+        <div class="card astro-card">
+          <h3>🌙 Moon</h3>
+          <div class="moon-frame">
+            <img id="moon-image" class="moon-img" src="" alt="Moon Phase">
+          </div>
+          <div class="data-grid">
+            <span>Rise: <b id="moonrise">--:--</b></span>
+            <span>Set: <b id="moonset">--:--</b></span>
+            <span>Illum: <b id="moon-illum">--%</b></span>
+          </div>
+          <div id="moon-live" class="live-data">Alt: 0° | Dir: 0°</div>
+        </div>
+      </section>
+    </main>
+
+    <main class="panel hidden" id="quran">
+      <div class="quran-layout">
+        <aside class="surah-sidebar card">
+          <input type="text" id="surah-search" placeholder="🔍 Search Surah..." class="search-bar">
+          <div id="surah-buttons" class="surah-vertical-list"></div>
+        </aside>
+        <section id="surah-view-container" class="surah-viewer card">
+          <div id="surah-placeholder">
+            <h3>Select a Surah to begin reading</h3>
+          </div>
+          <div id="surah-content-area" class="hidden">
+            <h2 id="surah-title"></h2>
+            <hr>
+            <div id="surah-text"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <main class="panel hidden" id="adkhar">
+      <div class="adkhar-nav">
+        <button class="adkhar-btn active" data-cat="morning">🌅 Morning</button>
+        <button class="adkhar-btn" data-cat="evening">🌇 Evening</button>
+        <button class="adkhar-btn" data-cat="prayer">🕌 After Prayer</button>
+        <button class="adkhar-btn" data-cat="bedtime">🌙 Bedtime</button>
+      </div>
+      <div id="adkhar-list" class="card adkhar-display"></div>
+    </main>
+
+    <main class="panel hidden" id="settings">
+      <div class="card settings-box">
+        <h3>App Settings</h3>
+        <div class="setting-row">
+          <label>Appearance</label>
+          <select id="theme-select" class="btn oval-select">
+            <option value="light">☀️ Light</option>
+            <option value="dark">🌙 Dark</option>
+            <option value="system">🖥️ System Default</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>Prayer Calculation Method</label>
+          <select id="calc-method" class="btn oval-select"></select>
+        </div>
+        <button id="save-settings" class="btn accent-btn">Save All Changes</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/suncalc/1.9.0/suncalc.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
